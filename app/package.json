@@ -1,14 +1,15 @@
 {
   "name": "aetherion-airops",
   "version": "1.0.0",
-  "description": "Aetherion AirOps - multi-role aviation operations microservice + Ops Center GUI for the Azure SRE Agent MicroHack",
+  "description": "Aetherion AirOps - multi-role aviation operations microservice + Ops Center GUI for the Azure SRE Agent NanoHack",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node src/server.js"
+    "dev": "node src/server.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^24.0.0 || ^26.0.0"
   },
   "dependencies": {
     "applicationinsights": "^2.9.5",

@@ -1,7 +1,7 @@
 # Aetherion AirOps workloads on AKS.
 #
 # Image and connection values are patched by scripts/03-deploy-app.ps1:
-#   - image: ${ACR_LOGIN_SERVER}/aetherion-airops:latest
+#   - immutable application and Redis image references from the approved release
 #   - Secret "aetherion-secrets" (DB/Redis/App Insights) is created from Bicep outputs.
 #
 # All six services run from the SAME image, differentiated by the ROLE env var.
@@ -41,7 +41,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:7-alpine
+          image: REPLACE_REDIS_IMAGE
           ports: [{ containerPort: 6379 }]
           readinessProbe: { tcpSocket: { port: 6379 }, initialDelaySeconds: 3, periodSeconds: 10 }
           livenessProbe: { tcpSocket: { port: 6379 }, initialDelaySeconds: 10, periodSeconds: 10 }
@@ -72,7 +72,7 @@ spec:
     spec:
       containers:
         - name: gateway
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           # Redis is how the gateway replicas agree on a platform-wide request
           # rate; each pod only sees its own share. Throughput falls back to the
@@ -118,7 +118,7 @@ spec:
     spec:
       containers:
         - name: flight-ops
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           envFrom: [{ configMapRef: { name: aetherion-config } }]
           env:
@@ -154,7 +154,7 @@ spec:
     spec:
       containers:
         - name: crew-scheduling
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           envFrom: [{ configMapRef: { name: aetherion-config } }]
           env:
@@ -190,7 +190,7 @@ spec:
     spec:
       containers:
         - name: booking
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           envFrom: [{ configMapRef: { name: aetherion-config } }]
           env:
@@ -227,7 +227,7 @@ spec:
     spec:
       containers:
         - name: baggage
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           env:
             - { name: ROLE, value: "baggage" }
@@ -259,7 +259,7 @@ spec:
     spec:
       containers:
         - name: telemetry-ingest
-          image: REPLACE_ACR/aetherion-airops:latest
+          image: REPLACE_APPLICATION_IMAGE
           ports: [{ containerPort: 8080 }]
           envFrom: [{ configMapRef: { name: aetherion-config } }]
           env:

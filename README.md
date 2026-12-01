@@ -56,17 +56,20 @@ selects which service a pod runs as.
 | --- | --- |
 | `app/` | Node.js application (all microservice roles) + the Ops Center single‑page GUI |
 | `k8s/` | Kubernetes manifests (namespace, deployments, services, HPA) |
-| `infra/` | Bicep infrastructure (AKS, ACR, APIM, PostgreSQL, Redis, Log Analytics, App Insights, Managed Grafana) |
+| `infra/` | Bicep infrastructure (AKS, optional ACR, APIM, PostgreSQL, Redis, Log Analytics, App Insights, Managed Grafana, native Live Report support) |
 
 ## Build & run
 
 ```bash
-# Build the container image (or use `az acr build`)
+# Build the container image locally (local experiments only)
 docker build -t aetherion-airops:latest ./app
 
 # Run a single service locally
 docker run -e ROLE=flight-ops -p 8080:8080 aetherion-airops:latest
 ```
+
+Workshop and shared environments deploy a pinned, digest-referenced release image
+(`registry/name@sha256:...`), never `:latest`.
 
 Health endpoints: `/health/live`, `/health/ready`. Aggregated platform health:
 `GET /api/status` on the gateway.
